@@ -1,4 +1,3 @@
-import { Cog, Motorbike } from "lucide-react";
 import { StorageImage } from "@/components/StorageImage";
 import { useSettings } from "@/lib/data/hooks";
 import { DEFAULT_SETTINGS } from "@/lib/data/defaults";
@@ -13,22 +12,11 @@ export function LogoMark({
   tone?: "default" | "light";
 }) {
   return (
-    <span
-      className={cn("relative inline-grid shrink-0 place-items-center", className)}
-      aria-hidden="true"
-    >
-      <Cog
-        className={cn(
-          "absolute inset-0 size-full",
-          tone === "light" ? "text-navy-foreground/70" : "text-brand",
-        )}
-        strokeWidth={1.6}
-      />
-      <Motorbike
-        className={cn("relative size-[52%]", tone === "light" ? "text-gold" : "text-navy")}
-        strokeWidth={2.2}
-      />
-    </span>
+    <img
+      src="/branding/htwmwa-logo.png"
+      alt="HTWMWA association emblem"
+      className={cn("shrink-0 object-contain", className)}
+    />
   );
 }
 
@@ -63,7 +51,7 @@ export function Logo({
             tone === "light" ? "text-navy-foreground" : "text-navy",
           )}
         >
-          {s.short_name || "HTWMA"}
+          {s.short_name || "HTWMWA"}
         </span>
         {!compact && (
           <span

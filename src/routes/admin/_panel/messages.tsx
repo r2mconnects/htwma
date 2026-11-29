@@ -33,7 +33,7 @@ import {
 } from "@/components/ui/dialog";
 
 export const Route = createFileRoute("/admin/_panel/messages")({
-  head: () => ({ meta: [{ title: "Contact Messages — HTWMA Admin" }] }),
+  head: () => ({ meta: [{ title: "Contact Messages — HTWMWA Admin" }] }),
   component: AdminMessagesPage,
 });
 

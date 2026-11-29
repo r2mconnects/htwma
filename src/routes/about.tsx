@@ -10,13 +10,13 @@ import { formatDate } from "@/lib/members";
 export const Route = createFileRoute("/about")({
   head: () => ({
     meta: [
-      { title: "About HTWMA – Hindupur Two Wheelers Mechanic & Owners Association" },
+      { title: "About HTWMWA – Hindupur Two Wheeler Mechanics Welfare Association" },
       {
         name: "description",
         content:
-          "Mission, vision and activities of the Hindupur Two Wheelers Mechanic & Owners Association.",
+          "Mission, vision and activities of the Hindupur Two Wheeler Mechanics Welfare Association.",
       },
-      { property: "og:title", content: "About HTWMA" },
+      { property: "og:title", content: "About HTWMWA" },
       {
         property: "og:description",
         content: "Who we are and what the Hindupur two-wheeler mechanics association does.",
@@ -126,6 +126,11 @@ function AboutPage() {
           </Link>
         </Button>
       </section>
+      <div className="mx-auto max-w-7xl px-4 pb-12">
+        <a className="font-semibold text-primary underline" href="/#services">
+          Our Services &amp; Member Welfare
+        </a>
+      </div>
     </SiteLayout>
   );
 }

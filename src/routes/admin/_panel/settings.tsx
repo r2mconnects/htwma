@@ -30,7 +30,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Checkbox } from "@/components/ui/checkbox";
 
 export const Route = createFileRoute("/admin/_panel/settings")({
-  head: () => ({ meta: [{ title: "Settings — HTWMA Admin" }] }),
+  head: () => ({ meta: [{ title: "Settings — HTWMWA Admin" }] }),
   component: SettingsPage,
 });
 
@@ -163,7 +163,7 @@ function SettingsPage() {
               value={logo}
               onChange={setLogo}
               maxSize={512}
-              hint="Shown in the website header, footer, receipts and printable registration forms. Leave blank to use the default HTWMA emblem."
+              hint="Shown in the website header, footer, receipts and printable registration forms. Leave blank to use the default HTWMWA emblem."
             />
           </div>
           <div className="grid gap-4 sm:grid-cols-2">

@@ -24,7 +24,7 @@ import type {
 } from "./types";
 
 /**
- * Supabase PostgreSQL data service contract for the HTWMA Member Hub.
+ * Supabase PostgreSQL data service contract for the HTWMWA Member Hub.
  */
 export interface DataProvider {
   kind: "supabase";

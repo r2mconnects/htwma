@@ -211,7 +211,7 @@ export function createSupabaseProvider(
         const admin = await currentAdmin();
         if (!admin) {
           await sb.auth.signOut();
-          throw new Error("This account is not an authorised HTWMA administrator.");
+          throw new Error("This account is not an authorised HTWMWA administrator.");
         }
         await sb
           .from("admin_users")
@@ -227,16 +227,17 @@ export function createSupabaseProvider(
         const { data } = await sb.auth.getUser();
         if (!data.user?.email) return false;
         // Use a stateless ephemeral client so active session refresh tokens are never rotated/invalidated
-        const verifier = clientOverride
-          ? sb
-          : createClient<Database>(url, anonKey, {
-              auth: {
-                persistSession: false,
-                autoRefreshToken: false,
-                detectSessionInUrl: false,
-                storageKey: "htwma-ephemeral-verify",
-              },
-            });
+        const verifier =
+          clientOverride && (!url || !anonKey)
+            ? sb
+            : createClient<Database>(url, anonKey, {
+                auth: {
+                  persistSession: false,
+                  autoRefreshToken: false,
+                  detectSessionInUrl: false,
+                  storageKey: "htwma-ephemeral-verify",
+                },
+              });
         const { error } = await verifier.auth.signInWithPassword({
           email: data.user.email,
           password,
@@ -880,6 +881,39 @@ export function createSupabaseProvider(
       },
       async remove(bucket, path) {
         if (!path || isDirectUrl(path)) return;
+        // Public files can be shared by slides, gallery, services and sponsors.
+        // Fail closed on lookup errors and retain files still referenced anywhere.
+        if (bucket === "public-media") {
+          for (const table of [
+            "homepage_slides",
+            "sponsors",
+            "association_services",
+            "welfare_announcements",
+            "gallery",
+          ] as const) {
+            const { data, error } = await sb
+              .from(table)
+              .select("id")
+              .eq("image_path", path)
+              .limit(1);
+            fail(error);
+            if (data?.length) return;
+          }
+          const { data: settings, error: settingsError } = await sb
+            .from("site_settings")
+            .select("id")
+            .eq("logo_path", path)
+            .limit(1);
+          fail(settingsError);
+          if (settings?.length) return;
+          const { data: committee, error: committeeError } = await sb
+            .from("committee_members")
+            .select("id")
+            .eq("public_photo_path", path)
+            .limit(1);
+          fail(committeeError);
+          if (committee?.length) return;
+        }
         const { error } = await sb.storage.from(bucket).remove([path]);
         fail(error);
       },
@@ -918,7 +952,7 @@ export function createSupabaseProvider(
           "Exported JSON snapshot of association records (sensitive IDs excluded)",
         );
         return {
-          app: "htwma",
+          app: "htwmwa",
           version: 2,
           source: "supabase",
           exported_at: new Date().toISOString(),

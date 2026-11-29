@@ -391,7 +391,7 @@ export function MemberForm({
               name: "registration_number",
               label: "Registration No.",
               required: false,
-              placeholder: "Auto (e.g. HTWMA-001)",
+              placeholder: "Auto (e.g. HTWMWA-001)",
             })}
             {F({ name: "full_name", label: "Full name", required: true })}
             {F({ name: "garage_name", label: "Garage name", required: req("garage_name") })}

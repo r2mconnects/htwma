@@ -26,13 +26,13 @@ import { isValidIndianMobile, normalizePhone } from "@/lib/members";
 export const Route = createFileRoute("/contact")({
   head: () => ({
     meta: [
-      { title: "Contact HTWMA – Hindupur" },
+      { title: "Contact HTWMWA – Hindupur" },
       {
         name: "description",
         content:
-          "Address, phone and WhatsApp for the Hindupur Two Wheelers Mechanic & Owners Association.",
+          "Address, phone and WhatsApp for the Hindupur Two Wheeler Mechanics Welfare Association.",
       },
-      { property: "og:title", content: "Contact HTWMA" },
+      { property: "og:title", content: "Contact HTWMWA" },
       {
         property: "og:description",
         content: "Get in touch with the Hindupur two-wheeler mechanics association.",
@@ -88,7 +88,7 @@ function ContactPage() {
       });
       setSent(true);
       setForm({ name: "", phone: "", email: "", subject: "", message: "" });
-      toast.success("Message sent to the HTWMA office.");
+      toast.success("Message sent to the HTWMWA office.");
     } catch (err) {
       toast.error(err instanceof Error ? err.message : "Could not send message.");
     } finally {
@@ -175,7 +175,7 @@ function ContactPage() {
                 Thank you — message received
               </h3>
               <p className="mt-1 text-sm text-muted-foreground">
-                An HTWMA office-bearer will follow up with you shortly.
+                An HTWMWA office-bearer will follow up with you shortly.
               </p>
               <Button
                 type="button"

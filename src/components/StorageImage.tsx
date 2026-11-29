@@ -21,8 +21,15 @@ export function StorageImage({
   fallback?: ReactNode;
 }) {
   const { data: url, isLoading } = useFileUrl(bucket, path);
-  if (url)
-    return <img src={url} alt={alt} className={cn("object-cover", className)} loading="lazy" />;
+  if (url || path?.startsWith("/"))
+    return (
+      <img
+        src={path?.startsWith("/") ? path : url!}
+        alt={alt}
+        className={cn("object-cover", className)}
+        loading="lazy"
+      />
+    );
   if (fallback && !isLoading) return <>{fallback}</>;
   return (
     <div

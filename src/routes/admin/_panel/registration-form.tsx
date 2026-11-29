@@ -7,7 +7,7 @@ import { RegistrationForm } from "@/components/admin/RegistrationForm";
 export const Route = createFileRoute("/admin/_panel/registration-form")({
   head: () => ({
     meta: [
-      { title: "Blank Registration Form – HTWMA Admin" },
+      { title: "Blank Registration Form – HTWMWA Admin" },
       { name: "robots", content: "noindex" },
     ],
   }),

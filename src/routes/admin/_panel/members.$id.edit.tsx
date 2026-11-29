@@ -10,7 +10,7 @@ import { UserX } from "lucide-react";
 
 export const Route = createFileRoute("/admin/_panel/members/$id/edit")({
   head: () => ({
-    meta: [{ title: "Edit Member – HTWMA Admin" }, { name: "robots", content: "noindex" }],
+    meta: [{ title: "Edit Member – HTWMWA Admin" }, { name: "robots", content: "noindex" }],
   }),
   component: EditMember,
 });

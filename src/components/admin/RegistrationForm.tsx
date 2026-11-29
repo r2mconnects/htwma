@@ -1,4 +1,3 @@
-import { Wrench } from "lucide-react";
 import { StorageImage } from "@/components/StorageImage";
 import { useAssignments, useMembers, useRoles, useSettings } from "@/lib/data/hooks";
 import { DEFAULT_SETTINGS } from "@/lib/data/defaults";
@@ -87,13 +86,15 @@ export function RegistrationForm({
             className="size-16 shrink-0 rounded-lg object-contain"
           />
         ) : (
-          <Wrench className="size-16 shrink-0 text-navy" strokeWidth={1.6} />
+          <img
+            src="/branding/htwmwa-logo.png"
+            alt="HTWMWA"
+            className="size-16 shrink-0 object-contain"
+          />
         )}
         <div className="flex-1 text-center">
           <h1 className="font-display text-2xl font-black leading-tight text-navy sm:text-3xl">
-            The Hindupur Two Wheelers
-            <br />
-            Mechanic &amp; Owners Association
+            {s.association_name}
           </h1>
           <p className="mt-1 text-xs font-semibold sm:text-sm">{s.address}</p>
         </div>

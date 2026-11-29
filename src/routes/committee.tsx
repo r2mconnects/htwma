@@ -8,16 +8,16 @@ import type { PublicCommitteeEntry } from "@/lib/data/types";
 export const Route = createFileRoute("/committee")({
   head: () => ({
     meta: [
-      { title: "Committee – HTWMA Hindupur" },
+      { title: "Committee – HTWMWA Hindupur" },
       {
         name: "description",
-        content: "President, office-bearers and executive committee members of HTWMA, Hindupur.",
+        content: "President, office-bearers and executive committee members of HTWMWA, Hindupur.",
       },
-      { property: "og:title", content: "HTWMA Committee" },
+      { property: "og:title", content: "HTWMWA Committee" },
       {
         property: "og:description",
         content:
-          "Meet the office-bearers of the Hindupur Two Wheelers Mechanic & Owners Association.",
+          "Meet the office-bearers of the Hindupur Two Wheeler Mechanics Welfare Association.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -62,7 +62,7 @@ function CommitteePage() {
     <SiteLayout>
       <PageBanner
         title="Committee"
-        subtitle="The office-bearers and executive committee members who lead HTWMA."
+        subtitle="The office-bearers and executive committee members who lead HTWMWA."
       />
       <section className="mx-auto max-w-7xl px-4 py-16 lg:px-8">
         {isLoading && (

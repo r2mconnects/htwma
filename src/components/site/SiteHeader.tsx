@@ -58,7 +58,7 @@ export function SiteHeader() {
 
       <div className="border-b bg-card">
         <div className="mx-auto grid h-20 max-w-7xl grid-cols-[minmax(0,1fr)_auto] items-center gap-4 px-4 sm:h-24 lg:flex lg:justify-between lg:px-8">
-          <Link to="/" className="min-w-0" aria-label="HTWMA home">
+          <Link to="/" className="min-w-0" aria-label="HTWMWA home">
             <Logo />
           </Link>
 

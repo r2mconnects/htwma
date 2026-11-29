@@ -1,6 +1,6 @@
 import { createFileRoute, Link, redirect, useNavigate } from "@tanstack/react-router";
 import { useState } from "react";
-import { ArrowLeft, Lock, Loader2, KeyRound } from "lucide-react";
+import { ArrowLeft, Lock, Loader2, KeyRound, Eye, EyeOff } from "lucide-react";
 import { toast } from "sonner";
 import { db } from "@/lib/data";
 import { Logo } from "@/components/site/Logo";
@@ -10,7 +10,7 @@ import { Label } from "@/components/ui/label";
 
 export const Route = createFileRoute("/admin/login")({
   ssr: false,
-  head: () => ({ meta: [{ title: "Admin Sign In — HTWMA" }] }),
+  head: () => ({ meta: [{ title: "Admin Sign In — HTWMWA" }] }),
   beforeLoad: async () => {
     if (await db.auth.getSession()) throw redirect({ to: "/admin" });
   },
@@ -21,18 +21,21 @@ function LoginPage() {
   const navigate = useNavigate();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [showPassword, setShowPassword] = useState(false);
+  const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const [resetMode, setResetMode] = useState(false);
 
   async function onSubmit(e: React.FormEvent) {
     e.preventDefault();
+    setError(null);
     setBusy(true);
     try {
-      await db.auth.signIn(email, password);
+      await db.auth.signIn(email.trim(), password);
       toast.success("Signed in");
       navigate({ to: "/admin", replace: true });
     } catch (err) {
-      toast.error(err instanceof Error ? err.message : "Sign in failed");
+      setError(err instanceof Error ? err.message : "Sign in failed");
     } finally {
       setBusy(false);
     }
@@ -44,6 +47,7 @@ function LoginPage() {
       toast.error("Enter your administrator email address first.");
       return;
     }
+    setError(null);
     setBusy(true);
     try {
       await db.auth.requestPasswordReset(email);
@@ -90,7 +94,7 @@ function LoginPage() {
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   className="mt-1.5 h-11"
-                  placeholder="office@htwma.org"
+                  placeholder="Enter administrator email"
                 />
               </div>
               <Button type="submit" variant="navy" size="lg" className="w-full" disabled={busy}>
@@ -130,16 +134,32 @@ function LoginPage() {
                     Forgot password?
                   </button>
                 </div>
-                <Input
-                  id="password"
-                  type="password"
-                  autoComplete="current-password"
-                  required
-                  value={password}
-                  onChange={(e) => setPassword(e.target.value)}
-                  className="mt-1.5 h-11"
-                />
+                <div className="relative">
+                  <Input
+                    id="password"
+                    type={showPassword ? "text" : "password"}
+                    autoComplete="current-password"
+                    required
+                    value={password}
+                    onChange={(e) => setPassword(e.target.value)}
+                    className="mt-1.5 h-11 pr-12"
+                  />
+                  <button
+                    type="button"
+                    className="absolute inset-y-0 right-3 flex items-center"
+                    aria-label={showPassword ? "Hide password" : "Show password"}
+                    aria-pressed={showPassword}
+                    onClick={() => setShowPassword((v) => !v)}
+                  >
+                    {showPassword ? <EyeOff className="size-5" /> : <Eye className="size-5" />}
+                  </button>
+                </div>
               </div>
+              {error && (
+                <p role="alert" className="text-sm text-destructive">
+                  {error}
+                </p>
+              )}
               <Button type="submit" variant="navy" size="lg" className="w-full" disabled={busy}>
                 {busy ? <Loader2 className="animate-spin" /> : <Lock />} Sign In
               </Button>

@@ -1,3 +1,4 @@
+import { BatchImageUpload } from "@/components/admin/BatchImageUpload";
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 import { ArrowDown, ArrowUp, Edit, Eye, EyeOff, Plus, Trash2 } from "lucide-react";
@@ -39,7 +40,7 @@ import {
 } from "@/components/ui/dialog";
 
 export const Route = createFileRoute("/admin/_panel/gallery")({
-  head: () => ({ meta: [{ title: "Gallery — HTWMA Admin" }] }),
+  head: () => ({ meta: [{ title: "Gallery — HTWMWA Admin" }] }),
   component: AdminGalleryPage,
 });
 
@@ -186,6 +187,11 @@ function AdminGalleryPage() {
             <Plus /> Upload Photo
           </Button>
         }
+      />
+
+      <BatchImageUpload
+        table="gallery"
+        onSaved={() => invalidate(qk.gallery, qk.publishedGallery, qk.audit)}
       />
 
       {items.length === 0 ? (

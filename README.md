@@ -1,6 +1,6 @@
-# HTWMA Member Hub
+# HTWMWA Member Hub
 
-Official public website and administrator portal for **The Hindupur Two Wheelers Mechanic & Owners Association (HTWMA)**, Hindupur, Sri Sathya Sai District, Andhra Pradesh.
+Official public website and administrator portal for **The Hindupur Two Wheeler Mechanics Welfare Association (HTWMWA)**, Hindupur, Sri Sathya Sai District, Andhra Pradesh.
 
 ## Architecture
 
@@ -49,3 +49,7 @@ See [`docs/supabase/SETUP.md`](docs/supabase/SETUP.md) and [`docs/supabase/schem
    npm test
    npm run build
    ```
+
+## HTWMWA branding and managed content
+
+The official association name is **Hindupur Two Wheeler Mechanics Welfare Association (HTWMWA)**. See [content update and verification](docs/HTWMWA-CONTENT-UPDATE.md) for the new admin screens, database migrations, publication workflow and testing details.

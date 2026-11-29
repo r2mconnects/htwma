@@ -37,7 +37,7 @@ import {
 } from "@/components/ui/dialog";
 
 export const Route = createFileRoute("/admin/_panel/committee")({
-  head: () => ({ meta: [{ title: "Committee — HTWMA Admin" }] }),
+  head: () => ({ meta: [{ title: "Committee — HTWMWA Admin" }] }),
   component: AdminCommitteePage,
 });
 

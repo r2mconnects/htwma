@@ -30,6 +30,21 @@ const NAV = [
   { to: "/admin/members/new", label: "Add Member", icon: UserPlus, exact: true },
   { to: "/admin/fees", label: "Fees", icon: IndianRupee, exact: false },
   { to: "/admin/committee", label: "Committee", icon: Award, exact: false },
+  { to: "/admin/slideshow", label: "Homepage Slideshow", icon: Images, exact: false },
+  { to: "/admin/sponsors", label: "Sponsors", icon: Award, exact: false },
+  { to: "/admin/services", label: "Services & Welfare Management", icon: Users, exact: false },
+  {
+    to: "/admin/welfare-announcements",
+    label: "Welfare Announcements",
+    icon: Megaphone,
+    exact: false,
+  },
+  {
+    to: "/admin/assistance",
+    label: "Private Assistance Records",
+    icon: FileSpreadsheet,
+    exact: false,
+  },
   { to: "/admin/gallery", label: "Gallery", icon: Images, exact: false },
   { to: "/admin/announcements", label: "Announcements", icon: Megaphone, exact: false },
   { to: "/admin/messages", label: "Messages", icon: MessageSquare, exact: false },
@@ -60,7 +75,7 @@ function NavList({ onNavigate, unreadCount }: { onNavigate?: () => void; unreadC
           )}
         >
           <n.icon className="size-[18px]" />
-          <span className="flex-1 truncate">{n.label}</span>
+          <span className="flex-1 whitespace-normal">{n.label}</span>
           {n.to === "/admin/messages" && unreadCount > 0 && (
             <span className="rounded-full bg-gold px-2 py-0.5 text-[11px] font-bold text-navy">
               {unreadCount}

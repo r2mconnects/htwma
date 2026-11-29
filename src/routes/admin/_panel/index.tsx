@@ -30,7 +30,7 @@ import { PageHeader, Section } from "@/components/admin/common";
 import { Button } from "@/components/ui/button";
 
 export const Route = createFileRoute("/admin/_panel/")({
-  head: () => ({ meta: [{ title: "Dashboard — HTWMA Admin" }] }),
+  head: () => ({ meta: [{ title: "Dashboard — HTWMWA Admin" }] }),
   component: Dashboard,
 });
 
@@ -129,7 +129,7 @@ function Dashboard() {
     <div className="space-y-6">
       <PageHeader
         title="Dashboard"
-        subtitle="Manage HTWMA membership, office-bearers, announcements, enquiries and public website records."
+        subtitle="Manage HTWMWA membership, office-bearers, announcements, enquiries and public website records."
         actions={
           <Button asChild variant="navy">
             <Link to="/admin/members/new">

@@ -19,7 +19,7 @@ function createMockSupabaseClient() {
       {
         id: "00000000-0000-4000-8000-000000000001",
         email: "htwma@gmail.com",
-        display_name: "HTWMA Office Admin",
+        display_name: "HTWMWA Office Admin",
         role: "super_admin",
         permissions: {},
         is_active: true,
@@ -341,7 +341,7 @@ function createMockSupabaseClient() {
             id,
             member_number: rawNum,
             normalized_member_number: norm,
-            registration_number: String(p["registration_number"] ?? "") || `HTWMA-${rawNum}`,
+            registration_number: String(p["registration_number"] ?? "") || `HTWMWA-${rawNum}`,
             full_name: String(p["full_name"] ?? ""),
             garage_name: String(p["garage_name"] ?? ""),
             photo_path: (p["photo_path"] as string | null) ?? null,
@@ -486,7 +486,7 @@ describe("Supabase PostgreSQL DataProvider", () => {
       "Incorrect email or password.",
     );
     await expect(db.auth.signIn("visitor@example.com", "VisitorPass#123")).rejects.toThrow(
-      "This account is not an authorised HTWMA administrator.",
+      "This account is not an authorised HTWMWA administrator.",
     );
 
     const session = await db.auth.signIn("HTWMA@gmail.com", "TestAdmin#2026");
@@ -532,7 +532,7 @@ describe("Supabase PostgreSQL DataProvider", () => {
 
     expect(created.aadhaar_last4).toBe("1098");
     expect(created.pan_last4).toBe("234F");
-    expect(created.registration_number).toBe("HTWMA-001");
+    expect(created.registration_number).toBe("HTWMWA-001");
     expect(created.mobile).toBe("9849012345");
     expect(await db.members.isNumberTaken("1", null)).toBe(true);
     expect(await db.members.peekNextNumber()).toBe("002");

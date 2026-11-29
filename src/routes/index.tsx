@@ -15,7 +15,8 @@ import {
   CalendarDays,
   Pin,
 } from "lucide-react";
-import heroAsset from "@/assets/htwma-hero.png";
+import { HeroSlideshow } from "@/components/site/HeroSlideshow";
+import { WelfareAndSponsors } from "@/components/site/WelfareAndSponsors";
 import lepakshi from "@/assets/lepakshi-nandi.jpg";
 import { SiteLayout } from "@/components/site/SiteLayout";
 import { Button } from "@/components/ui/button";
@@ -32,13 +33,13 @@ import { formatDate } from "@/lib/members";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "HTWMA – Hindupur Two Wheeler Mechanics & Owners Association" },
+      { title: "HTWMWA – Hindupur Two Wheeler Mechanics Welfare Association" },
       {
         name: "description",
         content:
-          "HTWMA unites two-wheeler mechanics and owners of Hindupur for welfare, skill development and a stronger community.",
+          "HTWMWA unites two-wheeler mechanics and owners of Hindupur for welfare, skill development and a stronger community.",
       },
-      { property: "og:title", content: "HTWMA – Together for a Stronger Two Wheeler Community" },
+      { property: "og:title", content: "HTWMWA – Together for a Stronger Two Wheeler Community" },
       {
         property: "og:description",
         content: "Empowering mechanics, supporting owners and building a better Hindupur.",
@@ -51,7 +52,13 @@ export const Route = createFileRoute("/")({
 });
 
 const QUICK_LINKS = [
-  { to: "/about", title: "Our Association", sub: "About HTWMA", icon: UsersRound, hash: undefined },
+  {
+    to: "/about",
+    title: "Our Association",
+    sub: "About HTWMWA",
+    icon: UsersRound,
+    hash: undefined,
+  },
   { to: "/committee", title: "Committee", sub: "Our Team", icon: Users, hash: undefined },
   { to: "/gallery", title: "Gallery", sub: "Photos & Events", icon: Images, hash: undefined },
   { to: "/", title: "Updates", sub: "Latest News", icon: Newspaper, hash: "updates" },
@@ -95,25 +102,11 @@ function HomePage() {
     <SiteLayout>
       {/* HERO */}
       <section className="relative overflow-hidden bg-hero">
-        <div className="relative lg:hidden">
-          <img
-            src={heroAsset}
-            alt="A mechanic servicing a motorcycle in a workshop"
-            className="h-64 w-full object-cover sm:h-80"
-          />
-        </div>
-        <div className="absolute inset-y-0 right-0 hidden w-[58%] lg:block">
-          <div className="hero-curve absolute inset-0 -left-4 bg-primary" />
-          <img
-            src={heroAsset}
-            alt="A mechanic servicing a motorcycle in a workshop"
-            className="hero-curve absolute inset-0 h-full w-full object-cover"
-          />
-        </div>
-        <div className="relative mx-auto max-w-7xl px-4 pb-28 pt-10 sm:pb-32 lg:min-h-[560px] lg:px-8 lg:pb-36 lg:pt-12">
-          <div className="max-w-xl lg:max-w-[46%]">
+        <HeroSlideshow className="h-72 sm:h-96 lg:absolute lg:inset-y-0 lg:right-0 lg:h-full lg:w-[54%]" />
+        <div className="pointer-events-none relative mx-auto max-w-7xl px-4 pb-12 pt-10 sm:pb-16 lg:min-h-[560px] lg:px-8 lg:pb-20 lg:pt-12">
+          <div className="pointer-events-auto max-w-xl lg:max-w-[46%]">
             <h1 className="font-display text-3xl font-bold leading-tight text-navy sm:text-4xl xl:text-[2.6rem]">
-              Hindupur Two Wheeler Mechanics &amp; Owners Association
+              Hindupur Two Wheeler Mechanics Welfare Association
             </h1>
             <p className="mt-1 font-display text-6xl font-black italic tracking-tight text-brand sm:text-7xl xl:text-8xl">
               {s.short_name}
@@ -145,7 +138,7 @@ function HomePage() {
       </section>
 
       {/* QUICK LINKS */}
-      <section className="relative z-10 mx-auto -mt-20 max-w-7xl px-4 lg:px-8">
+      <section className="relative z-10 mx-auto mt-6 max-w-7xl px-4 lg:px-8">
         <div className="grid grid-cols-2 overflow-hidden rounded-2xl border bg-card shadow-float sm:grid-cols-3 lg:grid-cols-5">
           {QUICK_LINKS.map((q, i) => (
             <Link
@@ -346,6 +339,7 @@ function HomePage() {
           </div>
         </div>
       </section>
+      <WelfareAndSponsors />
     </SiteLayout>
   );
 }
