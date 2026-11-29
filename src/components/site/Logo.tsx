@@ -1,3 +1,4 @@
+import officialLogo from "@/assets/htwmwa-logo.png";
 import { StorageImage } from "@/components/StorageImage";
 import { useSettings } from "@/lib/data/hooks";
 import { DEFAULT_SETTINGS } from "@/lib/data/defaults";
@@ -13,7 +14,7 @@ export function LogoMark({
 }) {
   return (
     <img
-      src="/branding/htwmwa-logo.png"
+      src={officialLogo}
       alt="HTWMWA association emblem"
       className={cn("shrink-0 object-contain", className)}
     />
@@ -33,11 +34,12 @@ export function Logo({
 
   return (
     <span className="flex min-w-0 items-center gap-2.5">
-      {s.logo_path ? (
+      {s.logo_path && s.logo_path !== "/branding/htwmwa-logo.png" ? (
         <StorageImage
           bucket="public-media"
           path={s.logo_path}
           alt={s.short_name}
+          fallback={<LogoMark className={markSize} tone={tone} />}
           className={cn("shrink-0 rounded-lg object-contain", markSize)}
         />
       ) : (

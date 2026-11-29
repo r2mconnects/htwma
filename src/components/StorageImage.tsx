@@ -1,3 +1,4 @@
+import { useState } from "react";
 import type { ReactNode } from "react";
 import type { StorageBucket } from "@/lib/data/types";
 import { useFileUrl } from "@/lib/data/hooks";
@@ -21,10 +22,13 @@ export function StorageImage({
   fallback?: ReactNode;
 }) {
   const { data: url, isLoading } = useFileUrl(bucket, path);
-  if (url || path?.startsWith("/"))
+  const source = path?.startsWith("/") ? path : url;
+  const [failedSource, setFailedSource] = useState<string | null>(null);
+  if (source && failedSource !== source)
     return (
       <img
-        src={path?.startsWith("/") ? path : url!}
+        src={source}
+        onError={() => setFailedSource(source)}
         alt={alt}
         className={cn("object-cover", className)}
         loading="lazy"
