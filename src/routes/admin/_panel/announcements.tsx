@@ -34,7 +34,7 @@ import {
 } from "@/components/ui/dialog";
 
 export const Route = createFileRoute("/admin/_panel/announcements")({
-  head: () => ({ meta: [{ title: "Announcements — HTWMA Admin" }] }),
+  head: () => ({ meta: [{ title: "Announcements — HTWMWA Admin" }] }),
   component: AdminAnnouncementsPage,
 });
 
@@ -218,7 +218,7 @@ export function AdminAnnouncementsPage() {
           <DialogHeader>
             <DialogTitle>{editing?.id ? "Edit announcement" : "New announcement"}</DialogTitle>
             <DialogDescription>
-              Published notices are visible on the public HTWMA website.
+              Published notices are visible on the public HTWMWA website.
             </DialogDescription>
           </DialogHeader>
           {editing && (

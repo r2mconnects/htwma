@@ -9,7 +9,7 @@ import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 
 export const Route = createFileRoute("/admin/_panel/members/$id/print")({
-  head: () => ({ meta: [{ title: "Print Member Form — HTWMA Admin" }] }),
+  head: () => ({ meta: [{ title: "Print Member Form — HTWMWA Admin" }] }),
   component: PrintMemberPage,
 });
 

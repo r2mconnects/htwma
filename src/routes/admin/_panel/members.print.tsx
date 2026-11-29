@@ -11,7 +11,7 @@ export const Route = createFileRoute("/admin/_panel/members/print")({
   }),
   head: () => ({
     meta: [
-      { title: "Print Member Directory – HTWMA Admin" },
+      { title: "Print Member Directory – HTWMWA Admin" },
       { name: "robots", content: "noindex" },
     ],
   }),

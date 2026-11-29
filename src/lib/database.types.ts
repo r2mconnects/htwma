@@ -1,8 +1,45 @@
+import type { ContentRow, AssistanceRow } from "./content-types";
 export type Json = string | number | boolean | null | { [key: string]: Json | undefined } | Json[];
 
 export interface Database {
   public: {
     Tables: {
+      homepage_slides: {
+        Row: ContentRow;
+        Insert: Partial<ContentRow> & Pick<ContentRow, "title">;
+        Update: Partial<ContentRow>;
+        Relationships: [];
+      };
+      sponsors: {
+        Row: ContentRow;
+        Insert: Partial<ContentRow> & Pick<ContentRow, "title">;
+        Update: Partial<ContentRow>;
+        Relationships: [];
+      };
+      association_services: {
+        Row: ContentRow;
+        Insert: Partial<ContentRow> & Pick<ContentRow, "title">;
+        Update: Partial<ContentRow>;
+        Relationships: [];
+      };
+      welfare_announcements: {
+        Row: ContentRow;
+        Insert: Partial<ContentRow> & Pick<ContentRow, "title">;
+        Update: Partial<ContentRow>;
+        Relationships: [];
+      };
+      welfare_assistance_records: {
+        Row: AssistanceRow;
+        Insert: Partial<AssistanceRow> & Pick<AssistanceRow, "title">;
+        Update: Partial<AssistanceRow>;
+        Relationships: [];
+      };
+      slideshow_settings: {
+        Row: { id: string; interval_seconds: number; updated_at: string };
+        Insert: { id?: string; interval_seconds?: number };
+        Update: { interval_seconds?: number };
+        Relationships: [];
+      };
       admin_users: {
         Row: {
           id: string;

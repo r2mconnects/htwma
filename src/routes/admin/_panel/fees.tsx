@@ -53,7 +53,9 @@ import { downloadSheet, escapeCell } from "@/lib/import-export";
 import { formatDate } from "@/lib/members";
 
 export const Route = createFileRoute("/admin/_panel/fees")({
-  head: () => ({ meta: [{ title: "Fees – HTWMA Admin" }, { name: "robots", content: "noindex" }] }),
+  head: () => ({
+    meta: [{ title: "Fees – HTWMWA Admin" }, { name: "robots", content: "noindex" }],
+  }),
   component: FeesPage,
 });
 
@@ -171,7 +173,7 @@ function PaymentsTab({
     });
     await downloadSheet(
       rows,
-      `htwma-fees-${new Date().toISOString().slice(0, 10)}`,
+      `htwmwa-fees-${new Date().toISOString().slice(0, 10)}`,
       format,
       "Fees",
     );
@@ -415,7 +417,7 @@ function PendingTab({ payments, members }: { payments: FeePayment[]; members: Me
         Mobile: m.mobile,
         Status: m.status,
       })),
-      `htwma-pending-yearly-fee-${year}`,
+      `htwmwa-pending-yearly-fee-${year}`,
       "xlsx",
       "Pending",
     );

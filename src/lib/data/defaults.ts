@@ -5,10 +5,10 @@ import type { MemberSensitive, SiteSettings } from "./types";
  * Real values are stored in and fetched from public.site_settings in Supabase PostgreSQL.
  */
 export const DEFAULT_SETTINGS: SiteSettings = {
-  association_name: "Hindupur Two Wheelers Mechanic & Owners Association",
-  short_name: "HTWMA",
+  association_name: "Hindupur Two Wheeler Mechanics Welfare Association",
+  short_name: "HTWMWA",
   tagline: "Together for a Stronger Two Wheeler Community",
-  logo_path: null,
+  logo_path: "/branding/htwmwa-logo.png",
   location_label: "Hindupur, Andhra Pradesh",
   address:
     "#17-8-146, Ward No.17, Parigi Road, Hindupur-515201, Sri Sathya Sai Dist., Andhra Pradesh",
@@ -21,9 +21,9 @@ export const DEFAULT_SETTINGS: SiteSettings = {
   youtube_url: "",
   x_url: "",
   home_intro:
-    "HTWMA is a dedicated association of Two Wheeler Mechanics and Owners in Hindupur, working together for the welfare, skill development and growth of our community.",
+    "HTWMWA is a dedicated association of two-wheeler mechanics in Hindupur, working together for the welfare, skill development and growth of our community.",
   about_intro:
-    "The Hindupur Two Wheelers Mechanic & Owners Association (HTWMA) brings together two-wheeler mechanics and workshop owners of Hindupur under one united platform.",
+    "The Hindupur Two Wheeler Mechanics Welfare Association (HTWMWA) brings together two-wheeler mechanics and workshop owners of Hindupur under one united platform.",
   mission:
     "To support the welfare of our members, encourage fair and skilled service, and speak with one voice for the two-wheeler service community of Hindupur.",
   vision:

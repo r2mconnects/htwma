@@ -49,7 +49,7 @@ import { downloadSheet, memberToExportRow, SAFE_EXPORT_DEFAULT } from "@/lib/imp
 
 export const Route = createFileRoute("/admin/_panel/members/")({
   head: () => ({
-    meta: [{ title: "Members – HTWMA Admin" }, { name: "robots", content: "noindex" }],
+    meta: [{ title: "Members – HTWMWA Admin" }, { name: "robots", content: "noindex" }],
   }),
   component: MembersPage,
 });
@@ -150,7 +150,7 @@ function MembersPage() {
     const chosen = (data ?? []).filter((m) => selected.has(m.id));
     await downloadSheet(
       chosen.map((m) => memberToExportRow(m, SAFE_EXPORT_DEFAULT, undefined)),
-      "htwma-selected-members",
+      "htwmwa-selected-members",
       "xlsx",
     );
     await db.audit.log(

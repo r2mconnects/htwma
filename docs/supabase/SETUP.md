@@ -1,4 +1,4 @@
-# HTWMA Supabase PostgreSQL Setup Guide
+# HTWMWA Supabase PostgreSQL Setup Guide
 
 ## 1. Environment Configuration
 
@@ -32,7 +32,7 @@ Authentication is handled exclusively by **Supabase Auth** (`auth.users`). Passw
 
 ```sql
 INSERT INTO public.admin_users (id, email, display_name, role, is_active)
-VALUES ('<auth-user-uuid>', 'htwma@gmail.com', 'HTWMA Admin', 'super_admin', true)
+VALUES ('<auth-user-uuid>', 'htwma@gmail.com', 'HTWMWA Admin', 'super_admin', true)
 ON CONFLICT (id) DO UPDATE SET is_active = true, role = 'super_admin';
 ```
 
@@ -44,3 +44,7 @@ ON CONFLICT (id) DO UPDATE SET is_active = true, role = 'super_admin';
 | `member-documents`  | **Private** (Admin signed URLs only)             | Aadhaar, PAN, Driving Licence, and supporting files                 | 10 MB    | JPEG, PNG, WebP, PDF |
 | `member-signatures` | **Private** (Admin signed URLs only)             | Member signature scans                                              | 5 MB     | JPEG, PNG, WebP      |
 | `public-media`      | **Public** (Read-only for visitors, Admin write) | Published gallery images, committee public photos, association logo | 10 MB    | JPEG, PNG, WebP, SVG |
+
+## Managed content and branding
+
+See [HTWMWA content update](../HTWMWA-CONTENT-UPDATE.md) for the slideshow, sponsors, services, welfare/privacy model and verification results. Existing login email addresses and historical registration IDs are unchanged.

@@ -33,7 +33,7 @@ import {
 } from "@/components/ui/dialog";
 
 export const Route = createFileRoute("/admin/_panel/members/$id/")({
-  head: () => ({ meta: [{ title: "Member Details — HTWMA Admin" }] }),
+  head: () => ({ meta: [{ title: "Member Details — HTWMWA Admin" }] }),
   component: MemberDetailPage,
 });
 

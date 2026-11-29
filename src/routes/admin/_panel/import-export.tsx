@@ -38,7 +38,7 @@ import {
 } from "@/components/ui/dialog";
 
 export const Route = createFileRoute("/admin/_panel/import-export")({
-  head: () => ({ meta: [{ title: "Import / Export — HTWMA Admin" }] }),
+  head: () => ({ meta: [{ title: "Import / Export — HTWMWA Admin" }] }),
   component: ImportExportPage,
 });
 
@@ -102,7 +102,7 @@ function ImportExportPage() {
     const ordered = MEMBER_COLUMNS.map((c) => c.key).filter((k) => cols.includes(k));
     const rows = list.map((m) => memberToExportRow(m, ordered, sens[m.id]));
     const date = isoDay(new Date());
-    await downloadSheet(rows, `htwma-members-${date}`, format);
+    await downloadSheet(rows, `htwmwa-members-${date}`, format);
     await db.audit.log(
       sensitive ? "export_sensitive" : "export",
       "member",
@@ -123,7 +123,7 @@ function ImportExportPage() {
     headers["Mobile / WhatsApp"] = "9876543210";
     headers["Blood Group"] = "O+";
     headers["Date of Birth"] = "15/08/1985";
-    await downloadSheet([headers], "htwma-import-template", "xlsx");
+    await downloadSheet([headers], "htwmwa-import-template", "xlsx");
   }
 
   // ---- Import state ----
@@ -182,7 +182,7 @@ function ImportExportPage() {
     const blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
     const a = document.createElement("a");
     a.href = URL.createObjectURL(blob);
-    a.download = `htwma-backup-${isoDay(new Date())}.json`;
+    a.download = `htwmwa-backup-${isoDay(new Date())}.json`;
     a.click();
     URL.revokeObjectURL(a.href);
     await invalidate(qk.audit);

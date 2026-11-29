@@ -18,13 +18,18 @@ import { Route as AdminPanelRouteImport } from './routes/admin/_panel'
 import { Route as AdminLoginRouteImport } from './routes/admin/login'
 import { Route as AdminPanelIndexRouteImport } from './routes/admin/_panel/index'
 import { Route as AdminPanelAnnouncementsRouteImport } from './routes/admin/_panel/announcements'
+import { Route as AdminPanelAssistanceRouteImport } from './routes/admin/_panel/assistance'
 import { Route as AdminPanelCommitteeRouteImport } from './routes/admin/_panel/committee'
 import { Route as AdminPanelFeesRouteImport } from './routes/admin/_panel/fees'
 import { Route as AdminPanelGalleryRouteImport } from './routes/admin/_panel/gallery'
 import { Route as AdminPanelImportExportRouteImport } from './routes/admin/_panel/import-export'
 import { Route as AdminPanelMessagesRouteImport } from './routes/admin/_panel/messages'
 import { Route as AdminPanelRegistrationFormRouteImport } from './routes/admin/_panel/registration-form'
+import { Route as AdminPanelServicesRouteImport } from './routes/admin/_panel/services'
 import { Route as AdminPanelSettingsRouteImport } from './routes/admin/_panel/settings'
+import { Route as AdminPanelSlideshowRouteImport } from './routes/admin/_panel/slideshow'
+import { Route as AdminPanelSponsorsRouteImport } from './routes/admin/_panel/sponsors'
+import { Route as AdminPanelWelfareAnnouncementsRouteImport } from './routes/admin/_panel/welfare-announcements'
 import { Route as AdminPanelMembersIndexRouteImport } from './routes/admin/_panel/members.index'
 import { Route as AdminPanelMembersNewRouteImport } from './routes/admin/_panel/members.new'
 import { Route as AdminPanelMembersPrintRouteImport } from './routes/admin/_panel/members.print'
@@ -77,6 +82,11 @@ const AdminPanelAnnouncementsRoute = AdminPanelAnnouncementsRouteImport.update({
   path: '/announcements',
   getParentRoute: () => AdminPanelRoute,
 } as any)
+const AdminPanelAssistanceRoute = AdminPanelAssistanceRouteImport.update({
+  id: '/assistance',
+  path: '/assistance',
+  getParentRoute: () => AdminPanelRoute,
+} as any)
 const AdminPanelCommitteeRoute = AdminPanelCommitteeRouteImport.update({
   id: '/committee',
   path: '/committee',
@@ -108,11 +118,32 @@ const AdminPanelRegistrationFormRoute =
     path: '/registration-form',
     getParentRoute: () => AdminPanelRoute,
   } as any)
+const AdminPanelServicesRoute = AdminPanelServicesRouteImport.update({
+  id: '/services',
+  path: '/services',
+  getParentRoute: () => AdminPanelRoute,
+} as any)
 const AdminPanelSettingsRoute = AdminPanelSettingsRouteImport.update({
   id: '/settings',
   path: '/settings',
   getParentRoute: () => AdminPanelRoute,
 } as any)
+const AdminPanelSlideshowRoute = AdminPanelSlideshowRouteImport.update({
+  id: '/slideshow',
+  path: '/slideshow',
+  getParentRoute: () => AdminPanelRoute,
+} as any)
+const AdminPanelSponsorsRoute = AdminPanelSponsorsRouteImport.update({
+  id: '/sponsors',
+  path: '/sponsors',
+  getParentRoute: () => AdminPanelRoute,
+} as any)
+const AdminPanelWelfareAnnouncementsRoute =
+  AdminPanelWelfareAnnouncementsRouteImport.update({
+    id: '/welfare-announcements',
+    path: '/welfare-announcements',
+    getParentRoute: () => AdminPanelRoute,
+  } as any)
 const AdminPanelMembersIndexRoute = AdminPanelMembersIndexRouteImport.update({
   id: '/members/',
   path: '/members/',
@@ -155,13 +186,18 @@ export interface FileRoutesByFullPath {
   '/admin': typeof AdminPanelRouteWithChildren
   '/admin/login': typeof AdminLoginRoute
   '/admin/announcements': typeof AdminPanelAnnouncementsRoute
+  '/admin/assistance': typeof AdminPanelAssistanceRoute
   '/admin/committee': typeof AdminPanelCommitteeRoute
   '/admin/fees': typeof AdminPanelFeesRoute
   '/admin/gallery': typeof AdminPanelGalleryRoute
   '/admin/import-export': typeof AdminPanelImportExportRoute
   '/admin/messages': typeof AdminPanelMessagesRoute
   '/admin/registration-form': typeof AdminPanelRegistrationFormRoute
+  '/admin/services': typeof AdminPanelServicesRoute
   '/admin/settings': typeof AdminPanelSettingsRoute
+  '/admin/slideshow': typeof AdminPanelSlideshowRoute
+  '/admin/sponsors': typeof AdminPanelSponsorsRoute
+  '/admin/welfare-announcements': typeof AdminPanelWelfareAnnouncementsRoute
   '/admin/': typeof AdminPanelIndexRoute
   '/admin/members/new': typeof AdminPanelMembersNewRoute
   '/admin/members/print': typeof AdminPanelMembersPrintRoute
@@ -178,13 +214,18 @@ export interface FileRoutesByTo {
   '/gallery': typeof GalleryRoute
   '/admin/login': typeof AdminLoginRoute
   '/admin/announcements': typeof AdminPanelAnnouncementsRoute
+  '/admin/assistance': typeof AdminPanelAssistanceRoute
   '/admin/committee': typeof AdminPanelCommitteeRoute
   '/admin/fees': typeof AdminPanelFeesRoute
   '/admin/gallery': typeof AdminPanelGalleryRoute
   '/admin/import-export': typeof AdminPanelImportExportRoute
   '/admin/messages': typeof AdminPanelMessagesRoute
   '/admin/registration-form': typeof AdminPanelRegistrationFormRoute
+  '/admin/services': typeof AdminPanelServicesRoute
   '/admin/settings': typeof AdminPanelSettingsRoute
+  '/admin/slideshow': typeof AdminPanelSlideshowRoute
+  '/admin/sponsors': typeof AdminPanelSponsorsRoute
+  '/admin/welfare-announcements': typeof AdminPanelWelfareAnnouncementsRoute
   '/admin': typeof AdminPanelIndexRoute
   '/admin/members/new': typeof AdminPanelMembersNewRoute
   '/admin/members/print': typeof AdminPanelMembersPrintRoute
@@ -203,13 +244,18 @@ export interface FileRoutesById {
   '/admin/_panel': typeof AdminPanelRouteWithChildren
   '/admin/login': typeof AdminLoginRoute
   '/admin/_panel/announcements': typeof AdminPanelAnnouncementsRoute
+  '/admin/_panel/assistance': typeof AdminPanelAssistanceRoute
   '/admin/_panel/committee': typeof AdminPanelCommitteeRoute
   '/admin/_panel/fees': typeof AdminPanelFeesRoute
   '/admin/_panel/gallery': typeof AdminPanelGalleryRoute
   '/admin/_panel/import-export': typeof AdminPanelImportExportRoute
   '/admin/_panel/messages': typeof AdminPanelMessagesRoute
   '/admin/_panel/registration-form': typeof AdminPanelRegistrationFormRoute
+  '/admin/_panel/services': typeof AdminPanelServicesRoute
   '/admin/_panel/settings': typeof AdminPanelSettingsRoute
+  '/admin/_panel/slideshow': typeof AdminPanelSlideshowRoute
+  '/admin/_panel/sponsors': typeof AdminPanelSponsorsRoute
+  '/admin/_panel/welfare-announcements': typeof AdminPanelWelfareAnnouncementsRoute
   '/admin/_panel/': typeof AdminPanelIndexRoute
   '/admin/_panel/members/new': typeof AdminPanelMembersNewRoute
   '/admin/_panel/members/print': typeof AdminPanelMembersPrintRoute
@@ -229,13 +275,18 @@ export interface FileRouteTypes {
     | '/admin'
     | '/admin/login'
     | '/admin/announcements'
+    | '/admin/assistance'
     | '/admin/committee'
     | '/admin/fees'
     | '/admin/gallery'
     | '/admin/import-export'
     | '/admin/messages'
     | '/admin/registration-form'
+    | '/admin/services'
     | '/admin/settings'
+    | '/admin/slideshow'
+    | '/admin/sponsors'
+    | '/admin/welfare-announcements'
     | '/admin/'
     | '/admin/members/new'
     | '/admin/members/print'
@@ -252,13 +303,18 @@ export interface FileRouteTypes {
     | '/gallery'
     | '/admin/login'
     | '/admin/announcements'
+    | '/admin/assistance'
     | '/admin/committee'
     | '/admin/fees'
     | '/admin/gallery'
     | '/admin/import-export'
     | '/admin/messages'
     | '/admin/registration-form'
+    | '/admin/services'
     | '/admin/settings'
+    | '/admin/slideshow'
+    | '/admin/sponsors'
+    | '/admin/welfare-announcements'
     | '/admin'
     | '/admin/members/new'
     | '/admin/members/print'
@@ -276,13 +332,18 @@ export interface FileRouteTypes {
     | '/admin/_panel'
     | '/admin/login'
     | '/admin/_panel/announcements'
+    | '/admin/_panel/assistance'
     | '/admin/_panel/committee'
     | '/admin/_panel/fees'
     | '/admin/_panel/gallery'
     | '/admin/_panel/import-export'
     | '/admin/_panel/messages'
     | '/admin/_panel/registration-form'
+    | '/admin/_panel/services'
     | '/admin/_panel/settings'
+    | '/admin/_panel/slideshow'
+    | '/admin/_panel/sponsors'
+    | '/admin/_panel/welfare-announcements'
     | '/admin/_panel/'
     | '/admin/_panel/members/new'
     | '/admin/_panel/members/print'
@@ -367,6 +428,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminPanelAnnouncementsRouteImport
       parentRoute: typeof AdminPanelRoute
     }
+    '/admin/_panel/assistance': {
+      id: '/admin/_panel/assistance'
+      path: '/assistance'
+      fullPath: '/admin/assistance'
+      preLoaderRoute: typeof AdminPanelAssistanceRouteImport
+      parentRoute: typeof AdminPanelRoute
+    }
     '/admin/_panel/committee': {
       id: '/admin/_panel/committee'
       path: '/committee'
@@ -409,11 +477,39 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminPanelRegistrationFormRouteImport
       parentRoute: typeof AdminPanelRoute
     }
+    '/admin/_panel/services': {
+      id: '/admin/_panel/services'
+      path: '/services'
+      fullPath: '/admin/services'
+      preLoaderRoute: typeof AdminPanelServicesRouteImport
+      parentRoute: typeof AdminPanelRoute
+    }
     '/admin/_panel/settings': {
       id: '/admin/_panel/settings'
       path: '/settings'
       fullPath: '/admin/settings'
       preLoaderRoute: typeof AdminPanelSettingsRouteImport
+      parentRoute: typeof AdminPanelRoute
+    }
+    '/admin/_panel/slideshow': {
+      id: '/admin/_panel/slideshow'
+      path: '/slideshow'
+      fullPath: '/admin/slideshow'
+      preLoaderRoute: typeof AdminPanelSlideshowRouteImport
+      parentRoute: typeof AdminPanelRoute
+    }
+    '/admin/_panel/sponsors': {
+      id: '/admin/_panel/sponsors'
+      path: '/sponsors'
+      fullPath: '/admin/sponsors'
+      preLoaderRoute: typeof AdminPanelSponsorsRouteImport
+      parentRoute: typeof AdminPanelRoute
+    }
+    '/admin/_panel/welfare-announcements': {
+      id: '/admin/_panel/welfare-announcements'
+      path: '/welfare-announcements'
+      fullPath: '/admin/welfare-announcements'
+      preLoaderRoute: typeof AdminPanelWelfareAnnouncementsRouteImport
       parentRoute: typeof AdminPanelRoute
     }
     '/admin/_panel/members/': {
@@ -463,13 +559,18 @@ declare module '@tanstack/react-router' {
 
 interface AdminPanelRouteChildren {
   AdminPanelAnnouncementsRoute: typeof AdminPanelAnnouncementsRoute
+  AdminPanelAssistanceRoute: typeof AdminPanelAssistanceRoute
   AdminPanelCommitteeRoute: typeof AdminPanelCommitteeRoute
   AdminPanelFeesRoute: typeof AdminPanelFeesRoute
   AdminPanelGalleryRoute: typeof AdminPanelGalleryRoute
   AdminPanelImportExportRoute: typeof AdminPanelImportExportRoute
   AdminPanelMessagesRoute: typeof AdminPanelMessagesRoute
   AdminPanelRegistrationFormRoute: typeof AdminPanelRegistrationFormRoute
+  AdminPanelServicesRoute: typeof AdminPanelServicesRoute
   AdminPanelSettingsRoute: typeof AdminPanelSettingsRoute
+  AdminPanelSlideshowRoute: typeof AdminPanelSlideshowRoute
+  AdminPanelSponsorsRoute: typeof AdminPanelSponsorsRoute
+  AdminPanelWelfareAnnouncementsRoute: typeof AdminPanelWelfareAnnouncementsRoute
   AdminPanelIndexRoute: typeof AdminPanelIndexRoute
   AdminPanelMembersNewRoute: typeof AdminPanelMembersNewRoute
   AdminPanelMembersPrintRoute: typeof AdminPanelMembersPrintRoute
@@ -481,13 +582,18 @@ interface AdminPanelRouteChildren {
 
 const AdminPanelRouteChildren: AdminPanelRouteChildren = {
   AdminPanelAnnouncementsRoute: AdminPanelAnnouncementsRoute,
+  AdminPanelAssistanceRoute: AdminPanelAssistanceRoute,
   AdminPanelCommitteeRoute: AdminPanelCommitteeRoute,
   AdminPanelFeesRoute: AdminPanelFeesRoute,
   AdminPanelGalleryRoute: AdminPanelGalleryRoute,
   AdminPanelImportExportRoute: AdminPanelImportExportRoute,
   AdminPanelMessagesRoute: AdminPanelMessagesRoute,
   AdminPanelRegistrationFormRoute: AdminPanelRegistrationFormRoute,
+  AdminPanelServicesRoute: AdminPanelServicesRoute,
   AdminPanelSettingsRoute: AdminPanelSettingsRoute,
+  AdminPanelSlideshowRoute: AdminPanelSlideshowRoute,
+  AdminPanelSponsorsRoute: AdminPanelSponsorsRoute,
+  AdminPanelWelfareAnnouncementsRoute: AdminPanelWelfareAnnouncementsRoute,
   AdminPanelIndexRoute: AdminPanelIndexRoute,
   AdminPanelMembersNewRoute: AdminPanelMembersNewRoute,
   AdminPanelMembersPrintRoute: AdminPanelMembersPrintRoute,

@@ -13,12 +13,13 @@ import { cn } from "@/lib/utils";
 export const Route = createFileRoute("/gallery")({
   head: () => ({
     meta: [
-      { title: "Gallery – HTWMA Hindupur" },
+      { title: "Gallery – HTWMWA Hindupur" },
       {
         name: "description",
-        content: "Photos of HTWMA office, meetings, events and association activities in Hindupur.",
+        content:
+          "Photos of HTWMWA office, meetings, events and association activities in Hindupur.",
       },
-      { property: "og:title", content: "HTWMA Gallery" },
+      { property: "og:title", content: "HTWMWA Gallery" },
       {
         property: "og:description",
         content: "Moments that bring the Hindupur two-wheeler community together.",

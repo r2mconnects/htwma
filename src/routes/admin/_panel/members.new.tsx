@@ -8,7 +8,7 @@ import { DEFAULT_SETTINGS } from "@/lib/data/defaults";
 import { emptyMemberInput } from "@/lib/members";
 
 export const Route = createFileRoute("/admin/_panel/members/new")({
-  head: () => ({ meta: [{ title: "Add Member — HTWMA Admin" }] }),
+  head: () => ({ meta: [{ title: "Add Member — HTWMWA Admin" }] }),
   component: NewMemberPage,
 });
 

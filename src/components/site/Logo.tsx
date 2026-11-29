@@ -1,4 +1,4 @@
-import { Cog, Motorbike } from "lucide-react";
+import officialLogo from "@/assets/htwmwa-logo.png";
 import { StorageImage } from "@/components/StorageImage";
 import { useSettings } from "@/lib/data/hooks";
 import { DEFAULT_SETTINGS } from "@/lib/data/defaults";
@@ -13,22 +13,11 @@ export function LogoMark({
   tone?: "default" | "light";
 }) {
   return (
-    <span
-      className={cn("relative inline-grid shrink-0 place-items-center", className)}
-      aria-hidden="true"
-    >
-      <Cog
-        className={cn(
-          "absolute inset-0 size-full",
-          tone === "light" ? "text-navy-foreground/70" : "text-brand",
-        )}
-        strokeWidth={1.6}
-      />
-      <Motorbike
-        className={cn("relative size-[52%]", tone === "light" ? "text-gold" : "text-navy")}
-        strokeWidth={2.2}
-      />
-    </span>
+    <img
+      src={officialLogo}
+      alt="HTWMWA association emblem"
+      className={cn("shrink-0 object-contain", className)}
+    />
   );
 }
 
@@ -45,11 +34,12 @@ export function Logo({
 
   return (
     <span className="flex min-w-0 items-center gap-2.5">
-      {s.logo_path ? (
+      {s.logo_path && s.logo_path !== "/branding/htwmwa-logo.png" ? (
         <StorageImage
           bucket="public-media"
           path={s.logo_path}
           alt={s.short_name}
+          fallback={<LogoMark className={markSize} tone={tone} />}
           className={cn("shrink-0 rounded-lg object-contain", markSize)}
         />
       ) : (
@@ -63,7 +53,7 @@ export function Logo({
             tone === "light" ? "text-navy-foreground" : "text-navy",
           )}
         >
-          {s.short_name || "HTWMA"}
+          {s.short_name || "HTWMWA"}
         </span>
         {!compact && (
           <span
